@@ -1,98 +1,54 @@
-
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
-    static targets = [
-        'competition',
-        'grade',
-        'season',
-        'team',
-        'card',
-        'carousel',
-        'count',
-        'empty',
-        'previous',
-        'next'
-    ];
+    static targets = ['filter', 'card', 'carousel', 'count', 'empty', 'previous', 'next'];
 
     connect() {
-        this.boundUpdateArrows = this.updateArrows.bind(this);
-
-        this.carouselTarget.addEventListener(
-            'scroll',
-            this.boundUpdateArrows,
-            { passive: true }
-        );
-
+        this.resize = new ResizeObserver(() => this.updateArrows());
+        this.resize.observe(this.carouselTarget);
         this.filter();
     }
 
     disconnect() {
-        this.carouselTarget.removeEventListener(
-            'scroll',
-            this.boundUpdateArrows
-        );
+        this.resize.disconnect();
     }
 
-    
-filter() {
-    const competition = this.competitionTarget.value;
-    const grade = this.gradeTarget.value;
-    const season = this.seasonTarget.value;
-    const teamSelect = this.teamTarget;
+    quickLink(event) {
+        const link = event.target.closest('a[href$="#match-centre"]');
+        if (!link) return;
 
-    // Determine which teams exist for this selection.
-    const availableTeams = [...new Set(
-        this.cardTargets
-            .filter(card =>
-                card.dataset.competition === competition &&
-                card.dataset.grade === grade &&
-                card.dataset.season === season
-            )
-            .map(card => card.dataset.team)
-    )].sort();
-
-    // Preserve the selected team if still available.
-    const selectedTeam = teamSelect.value;
-
-    teamSelect.replaceChildren(new Option('All Teams', 'all'));
-
-    availableTeams.forEach(team => {
-        teamSelect.add(new Option(team, team));
-    });
-
-    teamSelect.value = availableTeams.includes(selectedTeam)
-        ? selectedTeam
-        : 'all';
-
-    let visibleCount = 0;
-
-    this.cardTargets.forEach(card => {
-        const matches =
-            card.dataset.competition === competition &&
-            card.dataset.grade === grade &&
-            card.dataset.season === season &&
-            (
-                teamSelect.value === 'all' ||
-                card.dataset.team === teamSelect.value
-            );
-
-        card.hidden = !matches;
-
-        if (matches) {
-            visibleCount++;
+        for (const select of this.filterTargets) {
+            select.selectedIndex = 0;
         }
-    });
+        this.filterTargets[0].value = link.dataset.matches || '';
+        this.filter();
+    }
 
-    this.countTarget.textContent =
-        `${visibleCount} match${visibleCount === 1 ? '' : 'es'}`;
+    filter() {
+        let cards = this.cardTargets;
+        for (const select of this.filterTargets) {
+            const field = select.name;
+            const selected = select.value;
+            const values = [...new Set(cards.map(card => card.dataset[field]))].sort();
+            select.options.length = 1;
+            for (const value of values) {
+                select.add(new Option(value, value));
+            }
+            if (values.includes(selected)) {
+                select.value = selected;
+                cards = cards.filter(card => card.dataset[field] === selected);
+            }
+        }
 
-    this.emptyTarget.hidden = visibleCount !== 0;
+        for (const card of this.cardTargets) {
+            card.hidden = !cards.includes(card);
+        }
 
-    this.carouselTarget.scrollLeft = 0;
-    this.updateArrows();
-}
-
+        this.countTarget.textContent = `${cards.length} match${cards.length === 1 ? '' : 'es'}`;
+        this.emptyTarget.hidden = cards.length !== 0;
+        this.carouselTarget.scrollLeft = 0;
+        this.updateArrows();
+    }
 
     previous() {
         this.scroll(-1);

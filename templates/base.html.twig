@@ -30,7 +30,7 @@
 <body>
 
     {# Navigation #}
-    <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
+    <nav class="navbar navbar-expand-xl navbar-dark site-navbar">
         <div class="container">
 
             
@@ -60,21 +60,34 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
 
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xxl-3">
                     <li class="nav-item">
                         <a class="nav-link" href="{{ path('app_home') }}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_home') }}#match-centre">Fixtures & Results</a>
+                        <a class="nav-link" href="{{ path('app_home') }}#match-centre" data-turbo="false">Fixtures & Results</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
+                        <a class="nav-link" href="{{ path('app_home') }}#about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#sponsors">Sponsors</a>
+                        <a class="nav-link" href="{{ path('app_home') }}#personnel">Key Personnel</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-club ms-lg-2" href="#join">Join the Club</a>
+                        <a class="nav-link" href="{{ path('app_home') }}#sponsors">Sponsors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-club ms-xl-2" href="{{ path('app_home') }}#join">Join the Club</a>
+                    </li>
+                    <li class="nav-item mt-2 mt-xl-0 ms-xl-2">
+                        {% if app.user %}
+                            <form method="post" action="{{ path('app_logout') }}" data-turbo="false">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('personnel_logout') }}">
+                                <button type="submit" class="btn btn-outline-light text-nowrap">Sign out</button>
+                            </form>
+                        {% else %}
+                            <a class="btn btn-outline-light text-nowrap" href="{{ path('app_login') }}">Log in</a>
+                        {% endif %}
                     </li>
                 </ul>
 
@@ -99,15 +112,17 @@
 
                 <div class="col-md-3">
                     <h6>Quick Links</h6>
-                    <a href="#fixtures">Fixtures</a>
-                    <a href="#results">Results</a>
-                    <a href="#about">About Us</a>
+                    <a href="{{ path('app_home') }}#match-centre" data-turbo="false" data-matches="Fixtures">Fixtures</a>
+                    <a href="{{ path('app_home') }}#match-centre" data-turbo="false" data-matches="Results">Results</a>
+                    <a href="{{ path('app_home') }}#facebook">Club updates</a>
+                    <a href="{{ path('app_home') }}#about">About Us</a>
+                    <a href="{{ path('app_home') }}#personnel">Key Personnel</a>
                 </div>
 
                 <div class="col-md-3">
                     <h6>Get Involved</h6>
-                    <a href="#join">Registration</a>
-                    <a href="#sponsors">Sponsorship</a>
+                    <a href="{{ path('app_home') }}#join">Registration</a>
+                    <a href="{{ path('app_home') }}#sponsors">Sponsorship</a>
                 </div>
             </div>
 

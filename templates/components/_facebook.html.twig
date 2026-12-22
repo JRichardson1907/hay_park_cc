@@ -1,0 +1,22 @@
+{% set page = 'https://www.facebook.com/profile.php?id=61562518942005' %}
+{% set options = {
+    href: page,
+    tabs: 'timeline',
+    height: 540,
+    small_header: 'true',
+    adapt_container_width: 'true',
+    hide_cover: 'false',
+    show_facepile: 'false'
+} %}
+
+<section id="facebook" class="facebook-feed mx-auto">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h3 class="h4 fw-bold mb-0">Club updates</h3>
+        <a href="{{ page }}" target="_blank" rel="noopener noreferrer">View on Facebook ↗</a>
+    </div>
+    <iframe hidden data-controller="facebook"
+            data-src="https://www.facebook.com/plugins/page.php?{{ options|url_encode }}"
+            title="Hay Park Cricket Club Facebook posts"
+            width="500" height="540" class="w-100 border-0 rounded-3 bg-white"
+            loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+</section>

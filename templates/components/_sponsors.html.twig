@@ -1,0 +1,28 @@
+{% set sponsors = {
+    'anytime-fitness': 'Anytime Fitness',
+    'mgib': 'MGIB',
+    'amd': 'AMD Chartered Accountants',
+    'hollands': 'Hollands Plumbing & Electrical',
+    'a1': 'A1 Refrigeration & Electrical',
+    'onshore': 'Onshore Plumbing & Gas',
+    'pizza-hut': 'Pizza Hut',
+    'x-golf': 'X-Golf'
+} %}
+
+<section id="sponsors" class="section-padding">
+    <div class="container text-center">
+        <span class="section-label">Our partners</span>
+        <h2>Club Sponsors</h2>
+        <p class="text-muted mb-4">Thank you to the businesses supporting the Redbacks.</p>
+
+        <ul class="sponsor-grid list-unstyled mx-auto mb-0">
+            {% for logo, sponsor in sponsors %}
+                <li>
+                    <img src="{{ asset('images/sponsors/' ~ logo ~ '.jpg') }}"
+                         alt="{{ sponsor }}" width="185" height="233"
+                         class="img-fluid" loading="lazy">
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

@@ -5,7 +5,12 @@ security:
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        users_in_memory:
+            memory:
+                users:
+                    editor:
+                        password: '%env(PERSONNEL_PASSWORD_HASH)%'
+                        roles: [ROLE_PERSONNEL_EDITOR]
 
     firewalls:
         dev:
@@ -15,17 +20,17 @@ security:
         main:
             lazy: true
             provider: users_in_memory
-
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
-
-    # Note: Only the *first* matching rule is applied
-    access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                csrf_token_id: personnel_login
+                default_target_path: app_personnel
+            logout:
+                path: app_logout
+                target: app_personnel
+                enable_csrf: true
+                csrf_token_id: personnel_logout
 
 when@test:
     security:

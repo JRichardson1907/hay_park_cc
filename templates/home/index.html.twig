@@ -25,7 +25,7 @@
                     </p>
 
                     <div class="d-flex flex-wrap gap-3 mt-4">
-                        <a href="#fixtures" class="btn btn-club btn-lg">
+                        <a href="#match-centre" data-turbo="false" data-matches="Fixtures" class="btn btn-club btn-lg">
                             View Fixtures
                         </a>
 
@@ -44,14 +44,14 @@
             <div class="row g-3 text-center">
 
                 <div class="col-md-4">
-                    <a href="#fixtures" class="quick-link-card">
+                    <a href="#match-centre" data-turbo="false" data-matches="Fixtures" class="quick-link-card">
                         <h5>Upcoming Fixtures</h5>
                         <span>See who's playing next &rarr;</span>
                     </a>
                 </div>
 
                 <div class="col-md-4">
-                    <a href="#results" class="quick-link-card">
+                    <a href="#match-centre" data-turbo="false" data-matches="Results" class="quick-link-card">
                         <h5>Latest Results</h5>
                         <span>Catch up on recent matches &rarr;</span>
                     </a>
@@ -68,15 +68,13 @@
         </div>
     </section>
 
-    {# PLAYHQ-STYLE MATCH CENTRE #}
-    {% include 'components/_match_centre.html.twig' with {
-        matches: matches
-    } %}
+    {# MATCH CENTRE #}
+    {% include 'components/_match_centre.html.twig' %}
 
     {# ABOUT #}
     <section id="about" class="section-padding bg-light">
         <div class="container">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center gy-5 gx-lg-5">
 
                 <div class="col-lg-6">
                     <span class="section-label">OUR CLUB</span>
@@ -100,14 +98,14 @@
                 </div>
 
                 <div class="col-lg-6">
-                    <div class="club-photo-placeholder">
-                        <span>Club photograph coming soon</span>
-                    </div>
+                    {% include 'components/_facebook.html.twig' %}
                 </div>
 
             </div>
         </div>
     </section>
+
+    {% include 'components/_personnel.html.twig' with {groups: personnel} %}
 
     {# REGISTRATION #}
     <section id="join" class="join-section text-center">
@@ -124,20 +122,6 @@
         </div>
     </section>
 
-    {# SPONSORS #}
-    <section id="sponsors" class="section-padding">
-        <div class="container text-center">
-            <span class="section-label">OUR PARTNERS</span>
-            <h2 class="mb-4">Club Sponsors</h2>
-
-            <p class="text-muted">
-                We're grateful for the support of our club sponsors.
-            </p>
-
-            <div class="sponsor-placeholder mt-4">
-                Sponsor logos coming soon
-            </div>
-        </div>
-    </section>
+    {% include 'components/_sponsors.html.twig' %}
 
 {% endblock %}

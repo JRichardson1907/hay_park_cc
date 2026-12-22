@@ -1,211 +1,78 @@
-
 <section id="match-centre" class="match-centre section-padding">
     <div class="container">
-
         <div class="match-centre-heading text-center">
-            <span class="section-label">HAY PARK REDBACKS</span>
-            <h2>Fixtures & Results</h2>
-            <p>Follow the Redbacks throughout the season.</p>
+            <span class="section-label">Hay Park Redbacks</span>
+            <h2>Fixtures &amp; Results</h2>
+            <p>{{ draw.competition }} · {{ draw.season }}</p>
         </div>
 
-        <div
-            class="match-centre-panel"
-            data-controller="match-centre"
-        >
-
-            {# FILTERS #}
+        <div class="match-centre-panel" data-controller="match-centre" data-action="click@document->match-centre#quickLink:capture">
             <div class="row g-3 mb-4">
-
-                <div class="col-md-3 col-sm-6">
-                    <label class="form-label">Competition</label>
-                    <select
-                        class="form-select"
-                        data-match-centre-target="competition"
-                        data-action="change->match-centre#filter"
-                    >
-                        <option value="BDCA">
-                            Bunbury & Districts
-                        </option>
-                    </select>
-                </div>
-
-                <div class="col-md-3 col-sm-6">
-                    <label class="form-label">Grade</label>
-                    <select
-                        class="form-select"
-                        data-match-centre-target="grade"
-                        data-action="change->match-centre#filter"
-                    >
-                        <option value="Seniors">Seniors</option>
-                        <option value="Juniors">Juniors</option>
-                    </select>
-                </div>
-
-                <div class="col-md-3 col-sm-6">
-                    <label class="form-label">Season</label>
-                    <select
-                        class="form-select"
-                        data-match-centre-target="season"
-                        data-action="change->match-centre#filter"
-                    >
-                        <option value="2026/27">2026/27</option>
-                    </select>
-                </div>
-
-                <div class="col-md-3 col-sm-6">
-                    <label class="form-label">Team</label>
-                    <select
-                        class="form-select"
-                        data-match-centre-target="team"
-                        data-action="change->match-centre#filter"
-                    >
-                        <option value="all">All Teams</option>
-                        <option value="1st XI">1st XI</option>
-                        <option value="Under 13">Under 13</option>
-                    </select>
-                </div>
-
+                {% for field, label in {group: 'Matches', grade: 'Grade', format: 'Format'} %}
+                    <div class="col-md-4">
+                        <label for="match-{{ field }}" class="form-label">{{ label }}</label>
+                        <select id="match-{{ field }}" name="{{ field }}" class="form-select"
+                                data-match-centre-target="filter" data-action="change->match-centre#filter">
+                            <option value="">All {{ label }}{{ field != 'group' ? 's' }}</option>
+                        </select>
+                    </div>
+                {% endfor %}
             </div>
 
             <div class="match-centre-toolbar">
-                <span class="match-centre-count"
-                      data-match-centre-target="count"
-                      aria-live="polite">
+                <span class="match-centre-count" data-match-centre-target="count" aria-live="polite">
+                    {{ draw.matches|length }} matches
                 </span>
-
                 <div class="carousel-controls">
-                    <button
-                        type="button"
-                        class="carousel-arrow"
-                        aria-label="Previous fixtures"
-                        data-match-centre-target="previous"
-                        data-action="click->match-centre#previous"
-                    >
-                        &larr;
-                    </button>
-
-                    <button
-                        type="button"
-                        class="carousel-arrow"
-                        aria-label="Next fixtures"
-                        data-match-centre-target="next"
-                        data-action="click->match-centre#next"
-                    >
-                        &rarr;
-                    </button>
+                    <button type="button" class="carousel-arrow" aria-label="Previous match"
+                            data-match-centre-target="previous" data-action="match-centre#previous">&larr;</button>
+                    <button type="button" class="carousel-arrow" aria-label="Next match"
+                            data-match-centre-target="next" data-action="match-centre#next">&rarr;</button>
                 </div>
             </div>
 
-            {# FIXTURE CAROUSEL #}
-            <div
-                class="fixture-carousel"
-                data-match-centre-target="carousel"
-                aria-label="Fixtures and results"
-            >
-
-                {% for match in matches %}
-                    <article
-                        class="fixture-card"
-                        data-match-centre-target="card"
-                        data-competition="{{ match.competition }}"
-                        data-grade="{{ match.grade }}"
-                        data-season="{{ match.season }}"
-                        data-team="{{ match.team }}"
-                    >
+            <div class="fixture-carousel" data-match-centre-target="carousel"
+                 data-action="scroll->match-centre#updateArrows" aria-label="Fixtures and results">
+                {% for match in draw.matches %}
+                    <article class="fixture-card" data-match-centre-target="card"
+                             data-group="{{ match.group }}" data-grade="{{ match.grade }}" data-format="{{ match.format }}">
                         <div class="fixture-card-top">
-                            <span class="round-badge">
-                                {{ match.round }}
-                            </span>
-
+                            <span class="round-badge">{{ match.round }}</span>
                             <span class="fixture-status {{ match.status == 'COMPLETED' ? 'completed' : 'upcoming' }}">
                                 {{ match.status|capitalize }}
                             </span>
                         </div>
-
+                        <h3 class="h6 fw-bold mt-3 mb-0">{{ match.grade }}</h3>
                         <div class="fixture-teams">
-
-                            <div class="fixture-team">
-                                <span class="team-avatar">
-                                    {% if 'Hay Park' in match.homeTeam %}
-                                        HP
-                                    {% else %}
-                                        CC
+                            {% for side in match.sides %}
+                                <div class="fixture-team">
+                                    <span class="team-avatar" aria-hidden="true">{{ side.name == match.team ? 'HP' : side.name|first }}</span>
+                                    <span class="team-name">{{ side.name }}</span>
+                                    {% if side.score is not same as('') %}
+                                        <strong class="team-score">{{ side.score }}</strong>
                                     {% endif %}
-                                </span>
-
-                                <span class="team-name">
-                                    {{ match.homeTeam }}
-                                </span>
-
-                                {% if match.homeScore %}
-                                    <strong class="team-score">
-                                        {{ match.homeScore }}
-                                    </strong>
-                                {% endif %}
-                            </div>
-
-                            <div class="fixture-team">
-                                <span class="team-avatar">
-                                    {% if 'Hay Park' in match.awayTeam %}
-                                        HP
-                                    {% else %}
-                                        CC
-                                    {% endif %}
-                                </span>
-
-                                <span class="team-name">
-                                    {{ match.awayTeam }}
-                                </span>
-
-                                {% if match.awayScore %}
-                                    <strong class="team-score">
-                                        {{ match.awayScore }}
-                                    </strong>
-                                {% endif %}
-                            </div>
-
+                                </div>
+                            {% endfor %}
                         </div>
 
                         <div class="fixture-card-bottom">
-                            <div>
-                                <span class="match-detail-icon">◆</span>
-                                {{ match.format }}
-                            </div>
-
-                            <div>
-                                <span class="match-detail-icon">◷</span>
-                                {{ match.date }} - {{ match.time }}
-                            </div>
-
-                            <div>
-                                <span class="match-detail-icon">⌖</span>
-                                {{ match.venue }}
-                            </div>
-
+                            <div>{{ match.format }} · {{ match.venue }}</div>
+                            <time datetime="{{ match.start }}">{{ match.start|date('D, j M Y · g:i a', 'Australia/Perth') }} AWST</time>
                             {% if match.result %}
-                                <div class="fixture-result">
-                                    {{ match.result }}
-                                </div>
+                                <div class="fixture-result">{{ match.result }}</div>
                             {% endif %}
+                            <a class="d-block mt-3 link-dark fw-semibold" href="{{ match.url }}" target="_blank" rel="noopener">
+                                {{ match.status == 'COMPLETED' ? 'View scorecard' : 'Match details' }} ↗
+                            </a>
                         </div>
                     </article>
                 {% endfor %}
-
             </div>
-
-            <div
-                class="match-centre-empty"
-                data-match-centre-target="empty"
-                hidden
-            >
-                No matches found for this selection.
+            <p class="match-centre-empty" data-match-centre-target="empty" hidden>No matches for this selection.</p>
+            <div class="d-flex justify-content-between flex-wrap gap-2 mt-3 small text-body-secondary">
+                <span>Updated {{ draw.updated|date('j M Y, g:i a', 'Australia/Perth') }} AWST</span>
+                <a href="https://play.cricket.com.au/club/hay-park-cricket-club/807123ea-86d8-eb11-a7ad-2818780da0cc?tab=teams" target="_blank" rel="noopener">Latest draws on PlayCricket ↗</a>
             </div>
-
-            <p class="match-centre-disclaimer">
-                Demonstration fixtures only.
-                Official PlayHQ integration coming soon.
-            </p>
-
         </div>
     </div>
 </section>

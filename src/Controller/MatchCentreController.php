@@ -8,11 +8,9 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class MatchCentreController extends AbstractController
 {
-    #[Route('/match/centre', name: 'app_match_centre')]
+    #[Route('/match/centre', name: 'app_match_centre', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('match_centre/index.html.twig', [
-            'controller_name' => 'MatchCentreController',
-        ]);
+        return $this->redirectToRoute('app_home', ['_fragment' => 'match-centre']);
     }
 }

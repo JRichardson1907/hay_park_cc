@@ -1,0 +1,37 @@
+<section id="personnel" class="section-padding">
+    <div class="container">
+        <header class="text-center mb-5">
+            <span class="section-label">Hay Park Redbacks</span>
+            <h2>Key Personnel</h2>
+        </header>
+
+        {% set canEdit = is_granted('ROLE_PERSONNEL_EDITOR') %}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success" role="status">{{ message }}</div>
+        {% endfor %}
+        <div class="row g-4 justify-content-center">
+            {% for heading, members in groups %}
+                <section class="col-lg-6 col-xl-5">
+                    <div class="match-card h-100">
+                        <h3 class="h4 bg-dark text-white p-4 mb-0">{{ heading }}</h3>
+                        <dl class="px-4 mb-0">
+                            {% for position in members %}
+                                <div class="d-sm-flex justify-content-between gap-3 py-4 {{ not loop.last ? 'border-bottom' }}">
+                                    <dt>{{ position.title }}</dt>
+                                    <dd class="mb-0 text-sm-end {{ not position.name ? 'text-body-secondary' }}">
+                                        {{ position.name|default('To be confirmed') }}
+                                        {% if canEdit %}
+                                            <a class="ms-2 link-dark" href="{{ path('app_personnel_edit', {id: position.id}) }}">
+                                                Edit<span class="visually-hidden"> {{ position.title }}</span>
+                                            </a>
+                                        {% endif %}
+                                    </dd>
+                                </div>
+                            {% endfor %}
+                        </dl>
+                    </div>
+                </section>
+            {% endfor %}
+        </div>
+    </div>
+</section>

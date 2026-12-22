@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}Edit {{ position.title }} | Hay Park Cricket Club{% endblock %}
+
+{% block body %}
+    <div class="container section-padding">
+        <div class="col-md-6 mx-auto">
+            <span class="section-label">{{ position.section }}</span>
+            <h1 class="h2 fw-bold mb-4">Edit {{ position.title }}</h1>
+            {{ form_start(form) }}
+                {{ form_row(form.name) }}
+                <button class="btn btn-club text-white" type="submit">Save changes</button>
+                <a class="btn btn-link text-dark" href="{{ path('app_home') }}#personnel">Cancel</a>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

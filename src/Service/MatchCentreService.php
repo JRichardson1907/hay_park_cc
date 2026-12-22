@@ -2,83 +2,39 @@
 
 namespace App\Service;
 
-final class MatchCentreService
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Serializer\Encoder\DecoderInterface;
+
+final readonly class MatchCentreService
 {
-    public function getMatches(): array
+    public function __construct(
+        private DecoderInterface $decoder,
+        #[Autowire('%kernel.project_dir%/data/fixtures.json')]
+        private string $file,
+    ) {
+    }
+
+    public function getDraw(): array
     {
-        return [
-            [
-                'id' => 'demo-1',
-                'competition' => 'BDCA',
-                'grade' => 'Seniors',
-                'season' => '2026/27',
-                'team' => '1st XI',
-                'round' => 'R5',
-                'status' => 'UPCOMING',
-                'homeTeam' => 'Hay Park Redbacks',
-                'awayTeam' => 'Example Cricket Club',
-                'homeScore' => null,
-                'awayScore' => null,
-                'format' => 'One Day',
-                'date' => 'Sat, 14 Nov 2026',
-                'time' => '12:30 pm',
-                'venue' => 'Hay Park',
-                'result' => null,
-            ],
-            [
-                'id' => 'demo-2',
-                'competition' => 'BDCA',
-                'grade' => 'Seniors',
-                'season' => '2026/27',
-                'team' => '1st XI',
-                'round' => 'R6',
-                'status' => 'UPCOMING',
-                'homeTeam' => 'Example Cricket Club',
-                'awayTeam' => 'Hay Park Redbacks',
-                'homeScore' => null,
-                'awayScore' => null,
-                'format' => 'One Day',
-                'date' => 'Sat, 21 Nov 2026',
-                'time' => '12:30 pm',
-                'venue' => 'Example Oval',
-                'result' => null,
-            ],
-            [
-                'id' => 'demo-3',
-                'competition' => 'BDCA',
-                'grade' => 'Seniors',
-                'season' => '2026/27',
-                'team' => '1st XI',
-                'round' => 'R4',
-                'status' => 'COMPLETED',
-                'homeTeam' => 'Hay Park Redbacks',
-                'awayTeam' => 'Example Cricket Club',
-                'homeScore' => '185/7',
-                'awayScore' => '162',
-                'format' => 'One Day',
-                'date' => 'Sat, 7 Nov 2026',
-                'time' => '12:30 pm',
-                'venue' => 'Hay Park',
-                'result' => 'Hay Park won by 23 runs',
-            ],
-            [
-                'id' => 'demo-4',
-                'competition' => 'BDCA',
-                'grade' => 'Juniors',
-                'season' => '2026/27',
-                'team' => 'Under 13',
-                'round' => 'R5',
-                'status' => 'UPCOMING',
-                'homeTeam' => 'Hay Park Redbacks U13',
-                'awayTeam' => 'Example Juniors U13',
-                'homeScore' => null,
-                'awayScore' => null,
-                'format' => 'T20',
-                'date' => 'Sun, 15 Nov 2026',
-                'time' => '8:30 am',
-                'venue' => 'Hay Park',
-                'result' => null,
-            ],
-        ];
+        $draw = $this->decoder->decode(file_get_contents($this->file), 'json');
+        $now = gmdate('Y-m-d\TH:i:s');
+        foreach ($draw['matches'] as &$match) {
+            $pending = 'UPCOMING' === $match['status'] && $match['start'] < $now;
+            if ($pending) {
+                $match['status'] = 'RESULT PENDING';
+            }
+            $match['group'] = 'UPCOMING' === $match['status'] ? 'Fixtures' : 'Results';
+        }
+        unset($match);
+
+        usort($draw['matches'], static function (array $a, array $b): int {
+            if ($a['group'] !== $b['group']) {
+                return $a['group'] <=> $b['group'];
+            }
+
+            return 'Fixtures' === $a['group'] ? $a['start'] <=> $b['start'] : $b['start'] <=> $a['start'];
+        });
+
+        return $draw;
     }
 }

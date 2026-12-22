@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "fixtures:refresh": "node scripts/refresh-fixtures.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.59.1"
+  }
+}
