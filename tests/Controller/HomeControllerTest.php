@@ -32,7 +32,9 @@ final class HomeControllerTest extends WebTestCase
 
         $page = 'https://www.facebook.com/profile.php?id=61562518942005';
         self::assertSelectorExists('footer a[href="/#facebook"]');
-        self::assertSelectorExists('#facebook a[href="'.$page.'"]');
+        self::assertSelectorCount(1, '#facebook');
+        self::assertSelectorTextSame('.hero-section #facebook h2', 'Club updates');
+        self::assertSelectorTextSame('#facebook a.btn-club[href="'.$page.'"]', 'View on Facebook');
         $src = $crawler->filter('#facebook iframe[data-controller="facebook"]')->attr('data-src');
         self::assertStringStartsWith('https://www.facebook.com/plugins/page.php?', $src);
         parse_str(parse_url($src, PHP_URL_QUERY), $options);

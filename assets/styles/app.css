@@ -64,7 +64,7 @@ html {
     );
 
     color: white;
-    padding: 115px 0 130px;
+    padding: clamp(2rem, 4vw, 4rem) 0;
 }
 
 .hero-eyebrow {
@@ -233,10 +233,17 @@ html {
     color: #334155;
 }
 
-/* ABOUT */
+/* FACEBOOK */
 
 .facebook-feed {
     max-width: 500px;
+}
+
+.facebook-feed .btn-club:focus-visible {
+    background: #B8141B;
+    color: white;
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 /* JOIN */
@@ -287,10 +294,6 @@ html {
 /* MOBILE */
 
 @media (max-width: 768px) {
-    .hero-section {
-        padding: 75px 0 85px;
-    }
-
     .section-padding {
         padding: 55px 0;
     }
