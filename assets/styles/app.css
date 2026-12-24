@@ -145,34 +145,142 @@ html {
     font-weight: 700;
 }
 
-/* QUICK LINKS */
+/* WEEKEND MATCH GUIDE */
 
-.quick-links {
+.weekend {
     background: var(--club-dark);
-}
-
-.quick-link-card {
-    display: block;
-    padding: 22px;
     color: white;
-    text-decoration: none;
-    border: 1px solid #34475c;
-    border-radius: 8px;
-    transition: 0.2s ease;
+    padding: clamp(2rem, 4vw, 4rem) 0;
 }
 
-.quick-link-card h5 {
-    font-weight: bold;
+.weekend .section-label {
+    color: #ff7176;
 }
 
-.quick-link-card span {
-    color: #c6d3e0;
+.weekend a {
+    color: inherit;
+    font-weight: 700;
+    text-underline-offset: 0.24em;
+}
+
+.weekend a:hover {
+    color: #ff8589;
+}
+
+.weekend-day {
+    border: 1px solid #474041;
+    border-radius: 0.75rem;
+    background: var(--club-navy);
+}
+
+.weekend-day + .weekend-day {
+    margin-top: 1rem;
+}
+
+.weekend-day h3 {
+    margin: 0;
+    padding: 1rem 1.5rem;
+    background: #342d2e;
+    border-radius: 0.75rem 0.75rem 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.weekend-day h3 span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #e0dada;
+}
+
+.weekend-match {
+    display: grid;
+    grid-template-columns: 6rem 4rem 2fr 1.4fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.5rem;
+}
+
+.weekend-match + .weekend-match {
+    border-top: 1px solid #474041;
+}
+
+.weekend-match time {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.weekend-badge {
+    border-radius: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+    background: #494345;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.weekend-badge.is-home {
+    background: #b8141b;
+}
+
+.weekend-teams div {
+    font-size: 0.9rem;
+    color: #d5cdcd;
+}
+
+.weekend-venue,
+.weekend-calendar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
     font-size: 0.9rem;
 }
 
-.quick-link-card:hover {
-    background: #1b344f;
-    transform: translateY(-3px);
+.weekend-venue svg {
+    flex-shrink: 0;
+    color: #ff7176;
+}
+
+.weekend-calendar {
+    justify-content: center;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid #a19797;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.weekend .weekend-calendar:hover {
+    background: var(--club-gold);
+    border-color: var(--club-gold);
+    color: white;
+}
+
+@media (max-width: 991.98px) {
+    .weekend-match {
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 1rem;
+        padding: 1rem;
+    }
+
+    .weekend-day h3 {
+        padding: 1rem;
+    }
+
+    .weekend-badge {
+        justify-self: end;
+    }
+
+    .weekend-teams {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .weekend-calendar {
+        padding: 0.5rem;
+    }
 }
 
 /* SECTIONS */

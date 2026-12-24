@@ -42,35 +42,7 @@
         </div>
     </section>
 
-    {# QUICK LINKS #}
-    <section class="quick-links py-4">
-        <div class="container">
-            <div class="row g-3 text-center">
-
-                <div class="col-md-4">
-                    <a href="#match-centre" data-turbo="false" data-matches="Fixtures" class="quick-link-card">
-                        <h5>Upcoming Fixtures</h5>
-                        <span>See who's playing next &rarr;</span>
-                    </a>
-                </div>
-
-                <div class="col-md-4">
-                    <a href="#match-centre" data-turbo="false" data-matches="Results" class="quick-link-card">
-                        <h5>Latest Results</h5>
-                        <span>Catch up on recent matches &rarr;</span>
-                    </a>
-                </div>
-
-                <div class="col-md-4">
-                    <a href="#join" class="quick-link-card">
-                        <h5>Play Cricket</h5>
-                        <span>Become a club member &rarr;</span>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </section>
+    {% include 'components/_weekend.html.twig' with {weekend: draw.weekend} only %}
 
     {# MATCH CENTRE #}
     {% include 'components/_match_centre.html.twig' %}
