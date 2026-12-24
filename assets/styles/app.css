@@ -41,6 +41,43 @@ html {
     color: var(--club-gold);
 }
 
+@media (max-width: 1199.98px) {
+    .site-navbar .navbar-brand {
+        white-space: normal;
+        max-width: calc(100% - 4rem);
+    }
+
+    .site-navbar .navbar-toggler {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        border-radius: 0.5rem;
+        border-color: rgba(255, 255, 255, 0.55);
+        color: white;
+    }
+
+    .site-navbar .navbar-toggler[aria-expanded="true"] {
+        background: var(--club-gold);
+        border-color: var(--club-gold);
+    }
+
+    .site-navbar .navbar-nav {
+        max-width: 24rem;
+        margin: 1rem auto 0;
+        text-align: center;
+    }
+
+    .site-navbar .nav-link {
+        padding: 0.75rem;
+    }
+
+    .site-navbar .btn {
+        width: 100%;
+    }
+}
+
 .btn-club {
     background: var(--club-gold);
     color: var(--club-dark);
@@ -84,6 +121,28 @@ html {
     font-size: 1.15rem;
     max-width: 590px;
     color: #d5dfeb;
+}
+
+.hero-actions {
+    max-width: 24rem;
+}
+
+.hero-actions .btn {
+    flex: 1 1 10rem;
+    padding: 0.75rem 0.5rem;
+}
+
+.site-navbar .btn {
+    padding: 0.75rem 1rem;
+}
+
+.hero-actions .btn,
+.site-navbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-weight: 700;
 }
 
 /* QUICK LINKS */
@@ -499,20 +558,16 @@ html {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
     border-bottom: 1px solid #e5e7eb;
 }
 
-.round-badge {
-    background: #fce8e9;
-    color: #a91219;
+.fixture-round {
+    color: #b8141b;
     font-weight: 800;
-    border-radius: 50%;
-    width: 43px;
-    height: 43px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 1.05rem;
 }
 
 .fixture-status {
@@ -591,11 +646,38 @@ html {
     margin-bottom: 8px;
 }
 
-.match-detail-icon {
-    display: inline-block;
-    width: 20px;
-    color: #D71920;
-    font-weight: bold;
+.fixture-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.fixture-link.btn:is(:focus-visible, :active) {
+    background: #b8141b;
+    color: white;
+}
+
+.fixture-link:focus-visible {
+    outline: 2px solid var(--club-navy);
+    outline-offset: 3px;
+}
+
+.draws-link {
+    --bs-btn-color: #b8141b;
+    --bs-btn-border-color: var(--club-gold);
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: var(--club-gold);
+    --bs-btn-hover-border-color: var(--club-gold);
+}
+
+@media (max-width: 575.98px) {
+    .draws-link {
+        width: 100%;
+    }
 }
 
 .fixture-result {
@@ -623,7 +705,7 @@ html {
     }
 
     .fixture-card {
-        flex-basis: min(85vw, 365px);
+        flex-basis: min(85vw, 365px, 100%);
         padding: 20px;
     }
 }

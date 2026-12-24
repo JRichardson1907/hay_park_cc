@@ -37,7 +37,7 @@
                     <article class="fixture-card" data-match-centre-target="card"
                              data-group="{{ match.group }}" data-grade="{{ match.grade }}" data-format="{{ match.format }}">
                         <div class="fixture-card-top">
-                            <span class="round-badge">{{ match.round }}</span>
+                            <span class="fixture-round">{{ match.round }}</span>
                             <span class="fixture-status {{ match.status == 'COMPLETED' ? 'completed' : 'upcoming' }}">
                                 {{ match.status|capitalize }}
                             </span>
@@ -61,17 +61,20 @@
                             {% if match.result %}
                                 <div class="fixture-result">{{ match.result }}</div>
                             {% endif %}
-                            <a class="d-block mt-3 link-dark fw-semibold" href="{{ match.url }}" target="_blank" rel="noopener">
-                                {{ match.status == 'COMPLETED' ? 'View scorecard' : 'Match details' }} ↗
+                            <a class="btn btn-club btn-sm fixture-link w-100 mt-3" href="{{ match.url }}" target="_blank" rel="noopener">
+                                {{ match.status == 'COMPLETED' ? 'View scorecard' : 'Match details' }}
+                                {% include 'components/_external_arrow.html.twig' %}
                             </a>
                         </div>
                     </article>
                 {% endfor %}
             </div>
             <p class="match-centre-empty" data-match-centre-target="empty" hidden>No matches for this selection.</p>
-            <div class="d-flex justify-content-between flex-wrap gap-2 mt-3 small text-body-secondary">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 small text-body-secondary">
                 <span>Updated {{ draw.updated|date('j M Y, g:i a', 'Australia/Perth') }} AWST</span>
-                <a href="https://play.cricket.com.au/club/hay-park-cricket-club/807123ea-86d8-eb11-a7ad-2818780da0cc?tab=teams" target="_blank" rel="noopener">Latest draws on PlayCricket ↗</a>
+                <a class="btn btn-sm fixture-link draws-link fw-bold" href="https://play.cricket.com.au/club/hay-park-cricket-club/807123ea-86d8-eb11-a7ad-2818780da0cc?tab=teams" target="_blank" rel="noopener">
+                    Latest draws on PlayCricket {% include 'components/_external_arrow.html.twig' %}
+                </a>
             </div>
         </div>
     </div>

@@ -15,15 +15,14 @@
         <a class="btn btn-club btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
            href="{{ page }}" target="_blank" rel="noopener noreferrer">
             View on Facebook
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.5 12.5l9-9m-8 0h8v8" stroke="currentColor" stroke-width="1.75"
-                      stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            {% include 'components/_external_arrow.html.twig' %}
         </a>
     </div>
-    <iframe hidden data-controller="facebook"
-            data-src="https://www.facebook.com/plugins/page.php?{{ options|url_encode }}"
-            title="Hay Park Cricket Club Facebook posts"
-            width="500" height="440" class="w-100 border-0 rounded-3 bg-white"
-            referrerpolicy="no-referrer" allowfullscreen></iframe>
+    <div class="rounded-4 overflow-hidden">
+        <iframe hidden data-controller="facebook"
+                data-src="https://www.facebook.com/plugins/page.php?{{ options|url_encode }}"
+                title="Hay Park Cricket Club Facebook posts"
+                width="500" height="440" class="w-100 border-0 align-top"
+                referrerpolicy="no-referrer" allowfullscreen></iframe>
+    </div>
 </section>
